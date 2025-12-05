@@ -35,17 +35,4 @@ defmodule JumpCodeWeb.PageHTML do
   end
   #embed_templates "page_html/*"
 
-def handle_event("shorten_url", %{ "url" => url_to_shorten}, socket) do
-    # todo store result in database
-    short = make_url_short(url_to_shorten)
-    {:noreply, update(socket, :requests, &handle_shorten_request(&1, url_to_shorten, short))}
-  end
-
-  def handle_shorten_request(old_shorts, key, value) do
-    [{key, value} | old_shorts]
-  end
-
-  def make_url_short(original) do
-    original
-  end
 end
